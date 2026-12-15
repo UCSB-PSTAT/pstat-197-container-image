@@ -37,8 +37,8 @@ pipeline {
                         container('podman') {
                             sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME which rstudio'
                             sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME R -q -e "getRversion() >= \\"4.5.2\\"" | tee /dev/stderr | grep -q "TRUE"'
-                            sh 'podman run --rm --pull=never localhost/$IMAGE_NAME python -c "import numpy; import pandas; import torch; import keras; import tensorflow; import plotnine; import spacy; import nltk; import bs4; import requests; import stopwordsiso"'
-                            sh 'podman run --rm --pull=never localhost/$IMAGE_NAME R -e "library(\"tensorflow\");library(\"tidyverse\");library(\"tidymodels\");library(\"keras\");library(\"ggplot2\");library(\"janitor\");library(\"tidytext\");library(\"textstem\");library(\"rvest\");library(\"qdapRegex\");library(\"stopwords\");library(\"tokenizers\")"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME python -c "import numpy; import pandas; import torch; import keras; import tensorflow; import plotnine; import spacy; import nltk; import bs4; import requests; import stopwordsiso"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME R -e "library(\"tensorflow\");library(\"tidyverse\");library(\"tidymodels\");library(\"keras\");library(\"ggplot2\");library(\"janitor\");library(\"tidytext\");library(\"textstem\");library(\"rvest\");library(\"qdapRegex\");library(\"stopwords\");library(\"tokenizers\")"'
                             sh 'podman run -d --name=$IMAGE_NAME --rm --pull=never -p 8888:8888 localhost/$IMAGE_NAME start-notebook.sh --NotebookApp.token="jenkinstest"'
                             sh 'sleep 10 && curl -v http://localhost:8888/rstudio?token=jenkinstest 2>&1 | grep -P "HTTP\\S+\\s[1-3][0-9][0-9]\\s+[\\w\\s]+\\s*$"'
                             sh 'curl -v http://localhost:8888/lab?token=jenkinstest 2>&1 | grep -P "HTTP\\S+\\s200\\s+[\\w\\s]+\\s*$"'
